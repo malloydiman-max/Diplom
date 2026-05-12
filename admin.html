@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (function () {
+      if (location.protocol === 'file:') return;
+      var p = location.pathname;
+      if (!p || p === '/') return;
+      var basePath;
+      if (/\.html$/i.test(p)) {
+        var i = p.lastIndexOf('/');
+        basePath = i < 0 ? '/' : p.slice(0, i + 1);
+      } else if (p.endsWith('/')) {
+        basePath = p;
+      } else {
+        basePath = p + '/';
+      }
+      if (basePath === '/') return;
+      var b = document.createElement('base');
+      b.href = basePath;
+      var charset = document.querySelector('meta[charset]');
+      if (charset) charset.insertAdjacentElement('afterend', b);
+      else document.head.insertBefore(b, document.head.firstChild);
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <script>
+    (function () {
+      try {
+        if (sessionStorage.getItem('tl_admin_session') !== '1') {
+          window.location.replace('index.html?login=1');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <title>Система T&L — Администрирование</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+  <script src="modes.js"></script>
+</head>
+<body class="admin-page">
+  <div class="bg-glass-scene" aria-hidden="true">
+    <div class="bg-caustics"></div>
+    <div class="bg-glass-objects">
+      <div class="bg-shape bg-shape-1"></div>
+      <div class="bg-shape bg-shape-2"></div>
+      <div class="bg-shape bg-shape-3"></div>
+      <div class="bg-shape bg-shape-4"></div>
+      <div class="bg-shape bg-shape-5"></div>
+      <div class="bg-shape bg-shape-6"></div>
+      <div class="bg-shape bg-shape-7"></div>
+      <div class="bg-shape bg-shape-8"></div>
+      <div class="bg-shape bg-shape-9"></div>
+      <div class="bg-shape bg-shape-10"></div>
+    </div>
+  </div>
+
+  <div class="page-wrap">
+    <header class="header">
+      <div class="container">
+        <nav class="nav-inner">
+          <div class="nav-dropdown-wrap">
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Открыть меню" aria-expanded="false">
+              <span class="nav-toggle-line"></span>
+              <span class="nav-toggle-line nav-toggle-line-mid"></span>
+              <span class="nav-toggle-line"></span>
+            </button>
+            <div class="nav-drawer" id="nav-drawer" aria-hidden="true">
+              <ul class="nav-drawer-list" id="nav-list">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="services.html">Услуги</a></li>
+                <li><a href="team.html">Команда</a></li>
+                <li><a href="developer.html">Разработчик модуля</a></li>
+                <li class="nav-drawer-cta"><a href="admin.html" aria-current="page">Вход в систему T&L</a></li>
+              </ul>
+            </div>
+          </div>
+          <a href="https://taxlaw.su/" class="header-logo-block">
+            <span class="header-company">БЮРО НАЛОГОВЫХ КОНСУЛЬТАНТОВ</span>
+            <span class="header-logo">T&L</span>
+            <span class="header-divider"></span>
+            <span class="header-slogan">Justitia nemine neganda est</span>
+          </a>
+          <div class="header-contacts">
+            <div class="header-contacts-main">
+              <div class="header-address">г. Тамбов, Бульвар Строителей, д. 31</div>
+              <div class="header-hours">Работаем Пн-Пт с 9:00 до 17:00</div>
+              <div class="header-phone"><a href="tel:89606624332">8-960-662-43 32</a></div>
+              <div class="header-email"><a href="https://gmail.com/" target="_blank" rel="noopener noreferrer">taxlaw888@gmail.com</a></div>
+              <div class="header-social">
+                <a href="https://max.ru" class="header-social-link header-social-max" aria-label="MAX" target="_blank" rel="noopener"></a>
+                <a href="https://t.me/taxlaw888" class="header-social-link header-social-tg" aria-label="Telegram" target="_blank" rel="noopener"></a>
+              </div>
+            </div>
+            <div class="header-modes-wrap">
+              <button type="button" class="header-modes-btn" id="header-modes-btn" aria-expanded="false" aria-haspopup="true" aria-controls="header-modes-dropdown">
+                <span class="header-modes-burger" aria-hidden="true"><span></span><span></span><span></span></span>
+                Режимы
+              </button>
+              <div class="header-modes-dropdown" id="header-modes-dropdown" role="menu" aria-hidden="true" hidden>
+                <div class="header-modes-section" role="none">
+                  <span class="header-modes-label" id="modes-theme-label">Тема оформления</span>
+                  <div class="header-modes-row" role="group" aria-labelledby="modes-theme-label">
+                    <button type="button" class="header-modes-option" data-modes-theme="dark" role="menuitem">Тёмная</button>
+                    <button type="button" class="header-modes-option" data-modes-theme="light" role="menuitem">Светлая</button>
+                  </div>
+                </div>
+                <div class="header-modes-section" role="none">
+                  <span class="header-modes-label" id="modes-scale-label">Размер текста</span>
+                  <div class="header-modes-row" role="group" aria-labelledby="modes-scale-label">
+                    <button type="button" class="header-modes-option" data-modes-scale="100" role="menuitem">Обычный</button>
+                    <button type="button" class="header-modes-option" data-modes-scale="115" role="menuitem">Крупнее</button>
+                    <button type="button" class="header-modes-option" data-modes-scale="130" role="menuitem">Очень крупный</button>
+                    <button type="button" class="header-modes-option header-modes-option--mega" data-modes-scale="150" role="menuitem">Мега крупный</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+      <div class="nav-drawer-backdrop" id="nav-drawer-backdrop" aria-hidden="true"></div>
+    </header>
+
+    <main class="admin-main">
+      <div class="container">
+        <div class="admin-page-heading-row">
+          <div class="admin-page-heading-actions">
+            <a href="diagnostic.html" class="admin-diagnostics-link">Диагностика</a>
+            <button type="button" class="admin-diagnostics-link admin-admins-modal-btn" id="btn-open-admin-users-modal" aria-haspopup="dialog" aria-controls="admin-users-modal">
+              Администраторы входа (T&amp;L)
+            </button>
+          </div>
+          <p class="admin-page-tagline">Администрирование профилей</p>
+        </div>
+        <section class="admin-form-section glass-panel-admin">
+          <h1 class="admin-heading">Формирование профиля сотрудника</h1>
+          <form id="profile-form" class="profile-form" novalidate>
+            <input type="hidden" id="profile-id" name="id" value="">
+            <div class="form-row">
+              <label for="fio">ФИО <span class="required">*</span></label>
+              <input type="text" id="fio" name="fio" placeholder="Иванов Иван Иванович" autocomplete="name">
+              <span class="form-error" id="error-fio" aria-live="polite"></span>
+            </div>
+            <div class="form-row">
+              <label for="position">Должность <span class="required">*</span></label>
+              <input type="text" id="position" name="position" placeholder="Например: Руководитель практики">
+              <span class="form-error" id="error-position" aria-live="polite"></span>
+            </div>
+            <div class="form-row">
+              <label for="specialization">Специализация <span class="required">*</span></label>
+              <select id="specialization" name="specialization">
+                <option value="">— Выберите услугу —</option>
+                <option value="Банкротство физ/юр лиц">Банкротство физ/юр лиц</option>
+                <option value="Налоговый консалтинг">Налоговый консалтинг</option>
+                <option value="Представление в судах">Представление в судах</option>
+                <option value="Защита при налоговых проверках">Защита при налоговых проверках</option>
+                <option value="Налоговое планирование">Налоговое планирование</option>
+                <option value="Юридическое и бухгалтерское сопровождение">Юридическое и бухгалтерское сопровождение</option>
+                <option value="Регистрация юридических лиц">Регистрация юридических лиц</option>
+                <option value="Абонентское обслуживание">Абонентское обслуживание</option>
+              </select>
+              <span class="form-error" id="error-specialization" aria-live="polite"></span>
+            </div>
+            <div class="form-row">
+              <label for="experience">Стаж <span class="required">*</span></label>
+              <input type="text" id="experience" name="experience" placeholder="Например: 5 лет">
+              <span class="form-error" id="error-experience" aria-live="polite"></span>
+            </div>
+            <div class="form-row">
+              <label for="photo">Фото (ссылка или загрузка)</label>
+              <input type="text" id="photo" name="photo" placeholder="https://… или загрузите файл ниже" autocomplete="off">
+              <span class="form-error" id="error-photo" aria-live="polite"></span>
+              <div class="admin-carousel-upload">
+                <input type="file" id="carousel-file-admin" accept="image/*" class="hero-carousel-file-input" multiple>
+                <button type="button" class="btn btn-add-photo" id="btn-add-photo">Добавить фото</button>
+              </div>
+            </div>
+            <div class="form-row">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="ivanov@company.ru">
+            </div>
+            <div class="form-row">
+              <label for="internal_phone">Внутренний номер</label>
+              <input type="text" id="internal_phone" name="internal_phone" placeholder="Например: 101">
+            </div>
+            <div class="form-row">
+              <label for="bio">Биография</label>
+              <textarea id="bio" name="bio" rows="4" placeholder="Краткая биография сотрудника"></textarea>
+            </div>
+            <div class="form-row">
+              <label for="education">Образование</label>
+              <textarea id="education" name="education" rows="3" placeholder="Вуз, год окончания, специальность"></textarea>
+            </div>
+            <div class="form-row">
+              <label for="cases">Успешно завершённые дела (кейсы)</label>
+              <textarea id="cases" name="cases" rows="4" placeholder="Один кейс на строку"></textarea>
+            </div>
+            <div class="form-row form-row-checkbox">
+              <label class="checkbox-label">
+                <input type="checkbox" id="published" name="published" value="1">
+                <span>Опубликовать на сайте</span>
+              </label>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-save">Сохранить</button>
+              <button type="button" class="btn btn-cancel" id="btn-cancel">Отмена</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="admin-list-section">
+          <h2 class="admin-heading">Список профилей</h2>
+          <div id="profiles-list" class="profiles-grid">
+            <!-- Карточки подставляются через JS -->
+          </div>
+          <p id="profiles-empty" class="profiles-empty">Профили не добавлены.</p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-left">
+          <p class="footer-copy">© 2026 — ООО «Учёт. Налоги. Право»</p>
+          <p class="footer-inn-ogrn">ИНН 6829053728, ОГРН 1096829000531</p>
+        </div>
+        <div class="footer-right">
+          <p><a href="https://www.consultant.ru/document/cons_doc_LAW_61801/" class="footer-link" target="_blank" rel="noopener noreferrer">Политика конфиденциальности</a></p>
+          <p class="footer-disclaimer">Информация на сайте не является публичной офертой</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="admin-users-modal" class="consult-modal admin-users-modal" role="dialog" aria-modal="true" aria-labelledby="admin-users-modal-title" aria-hidden="true">
+    <div class="consult-modal-backdrop" id="admin-users-modal-backdrop"></div>
+    <div class="consult-modal-card admin-users-modal-card">
+      <button type="button" class="consult-modal-close" id="admin-users-modal-close" aria-label="Закрыть">&times;</button>
+      <h2 id="admin-users-modal-title" class="consult-modal-title admin-users-modal-title">Администраторы входа (T&amp;L)</h2>
+      <div class="admin-credentials-section admin-credentials-section--modal" id="admin-credentials-section">
+        <p id="cred-supabase-off" class="admin-credentials-msg admin-credentials-msg--warn hidden">
+          Подключите <code>supabase-config.js</code> и выполните SQL: <code>supabase/schema.sql</code> или <code>migration_003_admin_users_table.sql</code>.
+        </p>
+        <p id="cred-nonroot-banner" class="admin-credentials-msg admin-credentials-msg--warn hidden" role="status"></p>
+        <div id="admin-users-list" class="admin-users-list" aria-live="polite"></div>
+        <div id="cred-form-wrap">
+        <h3 class="admin-subheading" id="admin-user-form-title">Новый администратор</h3>
+        <form id="admin-credentials-form" class="profile-form admin-credentials-form" novalidate>
+          <input type="hidden" id="cred-user-id" value="">
+          <div class="form-row">
+            <label for="cred-login">Логин</label>
+            <input type="text" id="cred-login" name="cred_login" autocomplete="username" required maxlength="100" placeholder="Уникальный логин">
+          </div>
+          <div class="form-row">
+            <label for="cred-password">Пароль</label>
+            <input type="password" id="cred-password" name="cred_password" autocomplete="new-password" maxlength="200" placeholder="Не короче 4 символов">
+          </div>
+          <div class="form-row">
+            <label for="cred-password2">Повтор пароля</label>
+            <input type="password" id="cred-password2" autocomplete="new-password" maxlength="200">
+          </div>
+          <p id="cred-message" class="admin-credentials-msg" role="status" aria-live="polite"></p>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-save" id="btn-cred-save">Добавить администратора</button>
+            <button type="button" class="btn btn-cancel hidden" id="btn-cred-cancel-edit">Отмена редактирования</button>
+          </div>
+        </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="tl-supabase.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
